@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(timeout 4 node src/proxy.js)",
+      "Bash(node test/smoke.js)",
+      "Bash(timeout 3 node src/proxy.js)"
+    ]
+  }
+}

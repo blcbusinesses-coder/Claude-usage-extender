@@ -1,0 +1,6 @@
+node_modules/
+logs/
+.proxy.pid
+*.log
+.env
+.env.*

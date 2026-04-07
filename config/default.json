@@ -1,0 +1,62 @@
+{
+  "proxy": {
+    "port": 3099,
+    "targetHost": "https://api.anthropic.com"
+  },
+
+  "heartbeat": {
+    "enabled": true,
+    "intervalMs": 240000,
+    "maxIdleMs": 600000,
+    "model": "claude-haiku-4-5-20251001"
+  },
+
+  "cacheInjector": {
+    "enabled": true,
+    "targets": ["system", "tools", "messages"]
+  },
+
+  "tokenSqueezer": {
+    "enabled": true,
+    "maxLogLines": 50,
+    "truncationMarker": "[TRUNCATED: {n} lines of output — removed by claude-usage-helper]",
+    "patterns": [
+      {
+        "name": "passingTests",
+        "regex": "(?:(?:PASS|PASSED|✓|✔|√) [^\n]*\n){2,}",
+        "maxKeep": 3
+      },
+      {
+        "name": "failingTestSuite",
+        "regex": "(?:(?:FAIL|FAILED|✗|✘|×) [^\n]*\n){2,}",
+        "maxKeep": 10
+      },
+      {
+        "name": "verboseBuild",
+        "regex": "(?:(?:webpack|vite|esbuild|tsc)[^\n]*\n){2,}",
+        "maxKeep": 5
+      },
+      {
+        "name": "npmInstall",
+        "regex": "(?:(?:added|updated|audited|found)[^\n]*package[^\n]*\n){2,}",
+        "maxKeep": 2
+      },
+      {
+        "name": "stackTrace",
+        "regex": "(?:[ \\t]+at [^\n]+\n){3,}",
+        "maxKeep": 8
+      },
+      {
+        "name": "eslintWarnings",
+        "regex": "(?:[^\n]*warning[^\n]*\n){3,}",
+        "maxKeep": 5
+      }
+    ]
+  },
+
+  "stats": {
+    "enabled": true,
+    "summaryIntervalMs": 300000,
+    "logFile": "logs/stats.jsonl"
+  }
+}

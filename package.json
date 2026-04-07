@@ -1,0 +1,25 @@
+{
+  "name": "claude-usage-helper",
+  "version": "1.0.0",
+  "description": "Local proxy that extends Claude Code sessions via prompt-cache injection, heartbeats, and context pruning",
+  "main": "src/proxy.js",
+  "bin": {
+    "claude-usage-helper": "src/proxy.js"
+  },
+  "scripts": {
+    "start": "node src/proxy.js",
+    "dev": "node --watch src/proxy.js",
+    "test": "node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "proxy",
+    "cache",
+    "claude-code"
+  ],
+  "license": "MIT"
+}
